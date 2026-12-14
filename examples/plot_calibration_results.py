@@ -5,6 +5,10 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 
+RESULTS_DIR = Path("results")
+PLOTS_DIR = RESULTS_DIR / "plots"
+
+
 def plot_logical_error_rates(csv_file, output_file, title):
     data = pd.read_csv(RESULTS_DIR / csv_file)
 
