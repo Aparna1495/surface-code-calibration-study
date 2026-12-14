@@ -22,7 +22,7 @@ def test_oracle_drift_experiment_runs():
 
 
 def test_noisy_calibration_experiment_runs():
-   calibration, results, _resources, masks = (
+    calibration, results, _resources, masks = (
         run_noisy_calibration_experiment(
             actual_noise=[0.004, 0.006],
             calibration_shots=100,
