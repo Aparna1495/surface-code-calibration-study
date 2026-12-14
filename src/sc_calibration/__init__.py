@@ -1,32 +1,29 @@
-
+from .calibration import (
+    run_noisy_calibration_experiment,
+    run_oracle_drift_experiment,
+)
 from .simulation import (
-    make_memory_circuit,
-    make_matching,
-    exact_binomial_ci,
     evaluate_decoder,
     evaluate_on_shared_samples,
+    exact_binomial_ci,
+    make_matching,
+    make_memory_circuit,
 )
-
-from .calibration import (
-    run_oracle_drift_experiment,
-    run_noisy_calibration_experiment,
-)
-
 from .statistics import (
-    summarize_logical_errors,
-    paired_failure_comparison,
     logical_error_rate,
+    paired_failure_comparison,
+    summarize_logical_errors,
 )
 
 __all__ = [
-    "make_memory_circuit",
-    "make_matching",
-    "exact_binomial_ci",
     "evaluate_decoder",
     "evaluate_on_shared_samples",
-    "run_oracle_drift_experiment",
-    "run_noisy_calibration_experiment",
-    "summarize_logical_errors",
-    "paired_failure_comparison",
+    "exact_binomial_ci",
     "logical_error_rate",
+    "make_matching",
+    "make_memory_circuit",
+    "paired_failure_comparison",
+    "run_noisy_calibration_experiment",
+    "run_oracle_drift_experiment",
+    "summarize_logical_errors",
 ]
