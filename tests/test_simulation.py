@@ -3,10 +3,10 @@ import numpy as np
 import pytest
 
 from sc_calibration.simulation import (
-    make_memory_circuit,
-    make_matching,
-    exact_binomial_ci,
     evaluate_decoder,
+    exact_binomial_ci,
+    make_matching,
+    make_memory_circuit,
 )
 
 
