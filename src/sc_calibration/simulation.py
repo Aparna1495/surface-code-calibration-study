@@ -1,7 +1,7 @@
 
-import stim
-import pymatching
 import numpy as np
+import pymatching
+import stim
 from scipy.stats import beta
 
 
@@ -33,11 +33,15 @@ def make_matching(circuit):
 
 
 
+
 def exact_binomial_ci(k, n, confidence=0.95):
     if not isinstance(k, (int, np.integer)):
-        raise ValueError("k must be an integer.")
+        raise TypeError("k must be an integer.")
 
-    if not isinstance(n, (int, np.integer)) or n <= 0:
+    if not isinstance(n, (int, np.integer)):
+        raise TypeError("n must be an integer.")
+
+    if n <= 0:
         raise ValueError("n must be a positive integer.")
 
     if k < 0 or k > n:
@@ -59,6 +63,7 @@ def exact_binomial_ci(k, n, confidence=0.95):
     )
 
     return float(lo), float(hi)
+
 
 
    
