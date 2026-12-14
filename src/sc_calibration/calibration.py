@@ -3,10 +3,10 @@ import numpy as np
 import pandas as pd
 
 from .simulation import (
-    make_memory_circuit,
-    make_matching,
     evaluate_on_shared_samples,
     exact_binomial_ci,
+    make_matching,
+    make_memory_circuit,
 )
 
 
