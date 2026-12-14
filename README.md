@@ -92,6 +92,38 @@ Install the project and development dependencies:
 pip install -e ".[dev]"
 ```
 
+## Quick Start
+
+Generate a rotated surface-code memory circuit, create an MWPM decoder, and evaluate its performance.
+
+```python
+from sc_calibration import (
+    make_memory_circuit,
+    make_matching,
+    evaluate_decoder,
+)
+
+circuit = make_memory_circuit(
+    distance=3,
+    rounds=3,
+    p_gate=0.001,
+)
+
+matching = make_matching(circuit)
+
+results = evaluate_decoder(
+    circuit,
+    matching,
+    shots=1000,
+    seed=1234,
+)
+
+print("Logical error rate:", results["logical_error_rate"])
+print("Failures:", results["failures"])
+print("Confidence interval:", results["ci_lower"], results["ci_upper"])
+```
+
+
 ## Running Tests
 
 Run the automated test suite:
@@ -103,7 +135,7 @@ pytest -v
 Run code-quality checks:
 
 ```bash
-ruff check src tests .
+ruff check src tests 
 ```
 
 ## Continuous Integration
