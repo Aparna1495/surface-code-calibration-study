@@ -183,6 +183,58 @@ Reproducibility applies to the same software environment and simulation
 configuration. Results are based on simulated noise models, not
 experimental quantum hardware measurements.
 
+## API Reference
+
+The `sc_calibration` package provides reusable functions for surface-code
+simulation, decoder evaluation, calibration experiments, and statistical
+analysis.
+
+### Simulation
+
+- `make_memory_circuit()` — Generates a rotated surface-code Z-memory
+  circuit using Stim.
+- `make_matching()` — Constructs a minimum-weight perfect matching
+  decoder using PyMatching.
+- `evaluate_decoder()` — Evaluates decoder performance using sampled
+  detection events and logical observables.
+- `evaluate_on_shared_samples()` — Compares decoder performance on
+  the same detection-event samples.
+- `exact_binomial_ci()` — Calculates an exact binomial confidence
+  interval for a measured failure probability.
+
+### Calibration experiments
+
+- `run_oracle_drift_experiment()` — Compares static, periodic, and
+  threshold-based decoder updates under an idealized oracle-calibration
+  model.
+- `run_noisy_calibration_experiment()` — Studies decoder updates using
+  noisy calibration estimates and compares calibration resource usage.
+
+### Statistical analysis
+
+- `logical_error_rate()` — Calculates the logical error rate from
+  failure and shot counts.
+- `paired_failure_comparison()` — Compares two decoder failure masks
+  on shared samples.
+- `summarize_logical_errors()` — Aggregates failures and shots by
+  experimental strategy.
+
+### Importing the package
+
+```python
+from sc_calibration import (
+    make_memory_circuit,
+    make_matching,
+    evaluate_decoder,
+    run_oracle_drift_experiment,
+    run_noisy_calibration_experiment,
+)
+```
+
+Install the package using the instructions in the Installation section
+before importing it.
+
+
 
 ## Scope and Limitations
 
