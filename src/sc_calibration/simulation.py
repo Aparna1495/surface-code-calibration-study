@@ -32,7 +32,20 @@ def make_matching(circuit):
     return pymatching.Matching.from_detector_error_model(dem)
 
 
+
 def exact_binomial_ci(k, n, confidence=0.95):
+    if not isinstance(k, (int, np.integer)):
+        raise ValueError("k must be an integer.")
+
+    if not isinstance(n, (int, np.integer)) or n <= 0:
+        raise ValueError("n must be a positive integer.")
+
+    if k < 0 or k > n:
+        raise ValueError("k must be between 0 and n.")
+
+    if not 0 < confidence < 1:
+        raise ValueError("confidence must be between 0 and 1.")
+
     alpha = 1 - confidence
 
     lo = (
@@ -46,6 +59,9 @@ def exact_binomial_ci(k, n, confidence=0.95):
     )
 
     return float(lo), float(hi)
+
+
+   
 
 
 def evaluate_decoder(circuit, matching, shots, seed):
