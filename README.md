@@ -142,6 +142,48 @@ ruff check src tests
 
 GitHub Actions automatically runs the test suite and Ruff code-quality checks when changes are pushed to the main branch or submitted through a pull request.
 
+
+## Reproducibility
+
+The experiment scripts use fixed random seeds to support reproducible
+simulation runs.
+
+Run the complete experiment workflow from the repository root:
+
+```bash
+python examples/run_calibration_study.py
+```
+
+The default configuration uses:
+
+- 10,000 quantum error-correction shots per epoch.
+- 10,000 calibration shots per epoch in the noisy-calibration experiment.
+- Fixed random seeds for the oracle-drift, calibration-estimation,
+  and QEC sampling procedures.
+
+The random seeds are:
+
+| Experiment | Seed |
+|---|---:|
+| Oracle drift | 20261201 |
+| Calibration estimation | 20261202 |
+| QEC sampling | 20261203 |
+
+The experiment outputs are saved as CSV files in the `results/` directory.
+
+To generate plots after running the experiments:
+
+```bash
+python examples/plot_calibration_results.py
+```
+
+Plots are saved in `results/plots/`.
+
+Reproducibility applies to the same software environment and simulation
+configuration. Results are based on simulated noise models, not
+experimental quantum hardware measurements.
+
+
 ## Scope and Limitations
 
 The calibration experiments use simplified simulated noise and calibration-estimation models. In particular, oracle calibration represents an idealized reference strategy rather than a physical calibration measurement protocol.
