@@ -1,70 +1,126 @@
-# End-to-End Surface-Code Simulation and Decoding under Circuit-Level Noise
+# Surface-Code Calibration Study
 
-A simulation study of quantum error correction using **Stim** and **PyMatching**, investigating logical error rates, code-distance scaling, decoder mismatch, spatially varying noise, and calibration drift.
+A Python research project investigating calibration-aware decoding and logical error rates in rotated surface-code memory experiments using **Stim** and **PyMatching**.
 
 ## Overview
 
-This project investigates the performance of rotated surface-code memory circuits under circuit-level noise using Stim and Minimum-Weight Perfect Matching (MWPM).
+This project studies how changes in physical noise and calibration estimates affect quantum error-correction performance.
 
-The study examines how decoder performance changes when the assumed noise model differs from the simulated device noise. Particular attention is given to global noise mismatch, spatial variation, calibration drift, and noisy calibration estimates.
+It explores different decoder-update strategies and compares their logical failure rates under simulated noise conditions.
+
+The project also examines the trade-off between calibration resources and decoder performance.
 
 ## Research Objectives
 
 - Simulate rotated surface-code memory circuits.
-- Construct detector error models using Stim.
-- Decode detection events using PyMatching.
-- Investigate logical error rates under different noise strengths.
-- Compare performance across code distances.
-- Evaluate sensitivity to decoder noise-model mismatch.
-- Study calibration drift and adaptive decoder-update strategies.
-- Quantify calibration measurement overhead.
+- Decode detection events using minimum-weight perfect matching (MWPM).
+- Evaluate logical error rates across different noise conditions.
+- Investigate decoder performance under calibration drift.
+- Compare static, periodic and threshold-based decoder updates.
+- Study the effect of noisy calibration estimates.
+- Quantify calibration resource requirements.
+- Evaluate statistical uncertainty using binomial confidence intervals.
 
-## Technology Stack
+## Methodology
 
-- Python
-- Stim
-- PyMatching
-- NumPy
-- SciPy
-- pandas
-- Matplotlib
-- Google Colab
+The project uses:
 
-## Experimental Scope
+- **Stim:** Quantum error-correction circuit generation and detector sampling.
+- **PyMatching:** MWPM decoding.
+- **NumPy:** Numerical computation and random sampling.
+- **SciPy:** Statistical calculations and confidence intervals.
+- **Pandas:** Experiment results and data analysis.
+- **Pytest:** Automated testing.
+- **Ruff:** Python code-quality checks.
 
-The project comprises ten experimental milestones:
+### Calibration strategies
 
-1. Surface-code memory simulation and baseline decoding.
-2. Detector-event and logical-failure analysis.
-3. Noise-dependent logical error-rate evaluation.
-4. Code-distance scaling.
-5. Refined noise sweeps and statistical analysis.
-6. Reproducibility testing.
-7. Global decoder calibration mismatch.
-8. Spatially varying noise and stale calibration.
-9. Calibration drift and decoder updating.
-10. Noisy calibration estimation and resource-aware updating.
+Three decoder strategies are investigated:
 
-## Statistical Analysis
+1. **Static:** Uses an initially calibrated decoder without subsequent updates.
+2. **Periodic:** Updates the decoder at predefined intervals.
+3. **Threshold-based:** Updates the decoder when the estimated noise changes beyond a specified threshold.
 
-The simulations employ binomial confidence intervals and paired exact binomial tests to compare decoder outcomes on shared detection-event samples.
+The experiments compare these strategies using shared detection-event samples to support paired comparisons.
 
-## Important Limitations
+## Statistical Evaluation
 
-The calibration experiments use simplified simulated noise models and calibration-probe assumptions. They do not constitute experimental validation on physical quantum hardware.
+The project includes:
 
-The results should be interpreted within the assumptions of the simulated circuits, noise models, and decoding methods. Statistical significance and reproducibility are considered when interpreting performance differences.
+- Logical error-rate estimation.
+- Exact binomial confidence intervals.
+- Paired failure comparisons.
+- Calibration measurement and shot accounting.
 
-## Future Work
+## Project Structure
 
-- More realistic qubit-specific calibration models.
-- Time-dependent and correlated noise.
-- Calibration uncertainty and measurement overhead.
-- Improved decoder strategies.
-- Hardware-informed validation.
+```text
+surface-code-calibration-study/
+├── src/
+│   └── sc_calibration/
+│       ├── __init__.py
+│       ├── simulation.py
+│       ├── calibration.py
+│       └── statistics.py
+├── tests/
+│   ├── test_simulation.py
+│   ├── test_calibration.py
+│   └── test_statistics.py
+├── notebooks/
+│   └── surface_code_calibration_study.ipynb
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── pyproject.toml
+└── README.md
+```
+
+## Installation
+
+Requires Python 3.10 or later.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Aparna1495/surface-code-calibration-study.git
+cd surface-code-calibration-study
+```
+
+Install the project and development dependencies:
+
+```bash
+pip install -e ".[dev]"
+```
+
+## Running Tests
+
+Run the automated test suite:
+
+```bash
+pytest -v
+```
+
+Run code-quality checks:
+
+```bash
+ruff check src tests .
+```
+
+## Continuous Integration
+
+GitHub Actions automatically runs the test suite and Ruff code-quality checks when changes are pushed to the main branch or submitted through a pull request.
+
+## Scope and Limitations
+
+The calibration experiments use simplified simulated noise and calibration-estimation models. In particular, oracle calibration represents an idealized reference strategy rather than a physical calibration measurement protocol.
+
+The results should therefore be interpreted as simulation-based studies, not experimental hardware benchmarks.
 
 ## Author
 
 **Aparna Sasi**
 
-Research interests: Quantum Error Correction, Fault-Tolerant Quantum Computing, Quantum Hardware, and Quantum Device Characterization.
+MSc Applied Physics | Quantum Computing and Quantum Error Correction
+
+GitHub: [Aparna1495](https://github.com/Aparna1495)
+
