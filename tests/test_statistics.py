@@ -3,9 +3,9 @@ import pandas as pd
 import pytest
 
 from sc_calibration.statistics import (
-    summarize_logical_errors,
-    paired_failure_comparison,
     logical_error_rate,
+    paired_failure_comparison,
+    summarize_logical_errors,
 )
 
 
